@@ -1,0 +1,184 @@
+{
+ "flavour": "fence",
+ "maxSourceLength": 32000,
+ "cases": [
+  {
+   "id": "plain-text",
+   "group": "wire",
+   "text": "Hello",
+   "expect": [
+    {
+     "kind": "markdown",
+     "text": "Hello"
+    }
+   ]
+  },
+  {
+   "id": "closed-block-between-prose",
+   "group": "wire",
+   "text": "Pick one:\n```a2ui\nroot = Text(\"hi\")\n```\nThanks.",
+   "expect": [
+    {
+     "kind": "markdown",
+     "text": "Pick one:\n"
+    },
+    {
+     "kind": "a2ui",
+     "text": "root = Text(\"hi\")\n",
+     "closed": true
+    },
+    {
+     "kind": "markdown",
+     "text": "\nThanks."
+    }
+   ]
+  },
+  {
+   "id": "streaming-unclosed-block",
+   "group": "trust.streaming",
+   "text": "Pick one:\n```a2ui\nroot = Col",
+   "expect": [
+    {
+     "kind": "markdown",
+     "text": "Pick one:\n"
+    },
+    {
+     "kind": "a2ui",
+     "text": "root = Col",
+     "closed": false
+    }
+   ]
+  },
+  {
+   "id": "streaming-half-closer",
+   "group": "trust.streaming",
+   "text": "```a2ui\nroot = Text(\"x\")\n``",
+   "expect": [
+    {
+     "kind": "a2ui",
+     "text": "root = Text(\"x\")\n",
+     "closed": false
+    }
+   ]
+  },
+  {
+   "id": "a2ui-inside-longer-backtick-fence",
+   "group": "trust.fenced",
+   "text": "````md\n```a2ui\nx\n```\n````",
+   "expect": [
+    {
+     "kind": "markdown",
+     "text": "````md\n```a2ui\nx\n```\n````"
+    }
+   ]
+  },
+  {
+   "id": "a2ui-inside-tilde-fence",
+   "group": "trust.fenced",
+   "text": "~~~\n```a2ui\nx\n```\n~~~",
+   "expect": [
+    {
+     "kind": "markdown",
+     "text": "~~~\n```a2ui\nx\n```\n~~~"
+    }
+   ]
+  },
+  {
+   "id": "inline-prose-mention",
+   "group": "trust.fenced",
+   "text": "Use a ```a2ui fence to render.",
+   "expect": [
+    {
+     "kind": "markdown",
+     "text": "Use a ```a2ui fence to render."
+    }
+   ]
+  },
+  {
+   "id": "indented-fence-in-list",
+   "group": "trust.fenced",
+   "text": "- item\n  ```a2ui\n  x\n  ```",
+   "expect": [
+    {
+     "kind": "markdown",
+     "text": "- item\n  ```a2ui\n  x\n  ```"
+    }
+   ]
+  },
+  {
+   "id": "other-language-is-prose",
+   "group": "trust.fenced",
+   "text": "```a2ui-express\nx\n```",
+   "expect": [
+    {
+     "kind": "markdown",
+     "text": "```a2ui-express\nx\n```"
+    }
+   ]
+  },
+  {
+   "id": "closer-chars-in-express-string",
+   "group": "wire",
+   "text": "```a2ui\nroot = Text(\"type ``` to end\")\n```\nDone.",
+   "expect": [
+    {
+     "kind": "a2ui",
+     "text": "root = Text(\"type ``` to end\")\n",
+     "closed": true
+    },
+    {
+     "kind": "markdown",
+     "text": "\nDone."
+    }
+   ]
+  },
+  {
+   "id": "closer-line-in-triple-string",
+   "group": "wire.express-aware",
+   "text": "```a2ui\nroot = Text(\"\"\"a\n```\nb\"\"\")\n```",
+   "expect": [
+    {
+     "kind": "a2ui",
+     "text": "root = Text(\"\"\"a\n```\nb\"\"\")\n",
+     "closed": true
+    }
+   ]
+  },
+  {
+   "id": "two-surfaces-apart",
+   "group": "wire",
+   "text": "```a2ui\na\n```\nmid\n```a2ui\nb\n```",
+   "expect": [
+    {
+     "kind": "a2ui",
+     "text": "a\n",
+     "closed": true
+    },
+    {
+     "kind": "markdown",
+     "text": "\nmid\n"
+    },
+    {
+     "kind": "a2ui",
+     "text": "b\n",
+     "closed": true
+    }
+   ]
+  },
+  {
+   "id": "oversized-block-renders-as-code",
+   "group": "trust.size",
+   "text": {
+    "repeat": "x",
+    "count": 32001,
+    "wrap": [
+     "```a2ui\n",
+     "\n```"
+    ]
+   },
+   "expectKinds": [
+    "markdown"
+   ]
+  }
+ ]
+}

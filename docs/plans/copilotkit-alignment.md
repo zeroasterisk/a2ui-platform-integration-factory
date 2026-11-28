@@ -38,7 +38,7 @@ Source: CopilotKit `main` @ `c17ce2d49` (2026-11-28, monorepo v1.90.2). The wiki
 
 | Group | Applies? | Adapter needed |
 |---|---|---|
-| `wire/` | concept yes, fixtures no | their lexer is `splitA2UIMarkdown` (`packages/core/src/a2ui-markdown/fence-parser.ts:96`). A fence-flavoured variant of `lexer.json` (same cases: streaming, fenced other-language, prose mention, spoof in action payload) would need a delimiter parameter in `gen` |
+| `wire/` | yes (fence flavour, measured) | `splitA2UIMarkdown` (`packages/core/src/a2ui-markdown/fence-parser.ts:96`) vs `wire/lexer.fence.json` (5c.1): **11/13** at `c17ce2d49`. Gaps: no source size cap (32,001-char fence stays a2ui; trust.size), and a bare ```` ``` ```` line inside an Express `"""` string closes the fence early (sentinel lexer is Express-aware; matters only if Express moves into this fence, ask 1; today's body is JSON ops). Size cap checked in the lexer only, not downstream. Action-payload spoof n/a (their action message is not lexed) |
 | `thread/` | yes for Stack A replay | `createStore` over `A2UIProvider`'s processor; ownership: `agentIds` may map to our `ownership` capability (unverified) |
 | `prompt/` | partly | pointer-size checks don't fit (no pointer tier); the `send` validation table maps to their op validator |
 | `trust/` | yes | `unknown component` render (`SurfaceView.tsx:336`), unsafe URL scheme block (`shared/src/generative-ui/standard/url.ts:40`); source disclosure unknown |
@@ -53,7 +53,7 @@ Source: CopilotKit `main` @ `c17ce2d49` (2026-11-28, monorepo v1.90.2). The wiki
 
 ## 6. Factory work possible without contact
 
-- 5c.1: delimiter-parametrised `wire/` cases (`gen` emits a fence flavour). Bounded, data only.
+- 5c.1 ✅: `wire/gen_fence.py` → `lexer.fence.json` (13 cases) + `run-fence.mjs`. CopilotKit `c17ce2d49` 11/13 (see §4).
 - 5c.2: throwaway local run of `trust/` + `thread/` against Stack A in a detached CopilotKit worktree, to replace the "unverified" cells in §4 with numbers. Nothing pushed anywhere.
 
 Both are optional. Neither closes the gate.
