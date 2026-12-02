@@ -15,6 +15,11 @@
 | 6b. t3code slice 3: agent-side pointer + tools via provider developer instructions, gated by `conformance/prompt/` | ✅ plan Argon-reviewed (`docs/plans/t3code-slice3.md`); 3.1–3.3 landed (fork `2026a7d6`, `e55a7e76`, `8027ff15`); `prompt/` 25/25 + 1 skip; evidence `docs/evidence/t3code-slice3.md`; closed by Argon close review (`docs/reviews/argon-t3code-slice3-close.md`, 0 Critical/Major; streaming-draft risk fixed, fork `c117a660`) | `prompt/` green on t3code |
 
 ## Log
+- 2026-12-02: Upstream published `@a2ui/agent` 0.3.0 + `web_core` 0.17.0 (2026-12-01). Re-ran spike 2b unchanged against them (A2UI `main` `9319cedd`, 139 compile cases); results in `spikes/zod4-rn/README.md`.
+  - zod 3: compile 132/139, processor 0 errors, `parseResponse` 76/80. zod 4 aliased: 44/80, 5 processor errors, RN entry orphaned. `zod/v3` compat: 76/80, 0 errors.
+  - All 4 NEEDS_ALAN #2 asks still open (grep-checked: `_def.typeName` ×3, `markdown` re-export, no `update=true` in `EXPRESS_RULES`, single `.` export reaching `fs`). No TS macros.
+  - Forks stay on 0.2.1/0.16.1. 0.3.0's breaking changes (nested `callRendererFunction` caller boundary, inline-catalog `$ref` check) don't touch either fork's path; replay conformance before any bump.
+  - Next unblocked: optional deps-only bump trial of t3code/Buzz to 0.3.0/0.17.0. Paseo still waits on #2.
 - 2026-12-01: Paseo Hermes spike (`spikes/paseo-hermes/`). Ran the A2UI client path through Paseo's real `compileDirectoryPlugin` + shipped `hermesc` 250829098.
   - Correction: plugin client bundles bypass Metro (esbuild, evaluated from source in Hermes; `compiler-build.ts:346`). So Argon 2b's "esbuild ≠ Metro" is moot.
   - **New blocker:** Paseo's boundary check rejects `@a2ui/agent` 0.2.1. `fs` is reachable from the only export (barrel → `catalog-providers`, `skill/`). Same on A2UI `main` `cae6d4ee`. Added as ask 4 to NEEDS_ALAN #2.

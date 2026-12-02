@@ -57,5 +57,22 @@ Both were released 2026-11-23. Same scripts, unchanged, in a scratch install pin
 - No TS macros in `@a2ui/agent` 0.2.1. The CHANGELOG has no macro entry, and `compiler.js` doesn't contain the word.
 - Upgrade risk for the forks (all pinned 0.1.0 / 0.15.0): 0.2.0 is breaking for v1.0. It emits `@catalogId`/`@metadata` envelope keys, checks `callRendererFunction` against catalogs, and changes the prompt layout. web_core 0.16.0 makes `TextField.value` required. The fork conformance replays must be re-run on the new versions before any bump.
 
+## Re-run on `@a2ui/agent@0.3.0` + `@a2ui/web_core@0.17.0` (2026-12-02)
+
+Released 2026-12-01. Same scripts, unchanged, scratch install pinned to the new versions. Conformance from A2UI `main` @ `9319cedd` (139 compile cases).
+
+| zod resolved as | compile | MessageProcessor (72 cases) | `parseResponse` (80 non-error cases) | RN entry |
+|---|---|---|---|---|
+| zod 3.25.76 (declared) | 132/139 | 0 errors | 76/80 | ✅ 1 surface |
+| **zod 4.6.7 aliased** | 132/139 | **5 errors** | **44/80** | ❌ orphaned `root_children_0` |
+| zod 4.6.7 via `zod/v3` compat | 132/139 | 0 errors | 76/80 | ✅ 1 surface |
+
+- Ask 1 (zod 4) open: `reference-map.js`, `ref-fields.js`, `generic-binder.js` still read `_def.typeName`; no `zod/v3` import; `zod ^3.25.76` still a dependency. The `zod/v3` compat still restores parity.
+- Ask 2 (lit-free basic catalog) open: `catalogs/basic/v1/index.js:23` still re-exports `markdown`. RN bundle zod 3: 715 KB raw / 193 KB gz, 34 lit modules in the metafile, 0 `customElements` refs.
+- Ask 3 (`update=true` in prompt) open: only `compiler.js`/`decompiler.js` mention it; `EXPRESS_RULES` (`prompt-generator.js`) doesn't.
+- Ask 4 (browser/RN-safe agent entry) open: `exports` is still only `.`; `index.js` re-exports `FileSystemCatalogProvider` (`catalog-providers.js` imports `fs`) and `skill/`.
+- No TS macros (no `macro` in `agent/src`, none in the CHANGELOG).
+- Bump risk for the forks (on 0.2.1/0.16.1): agent 0.3.0 checks nested calls in `callRendererFunction` args under the agent's caller boundary, and rejects inline catalogs with unresolved local `$ref`s. web_core 0.17.0 removes `MAX_FUNC_CALL_DEPTH` and gives `Modal` a native `<dialog>`. Neither fork uses `callRendererFunction` or inline catalogs; replay conformance before any bump.
+
 ## Files
 `harness.mjs` (conformance runner), `rn-entry.mjs` (RN-shaped entry), `run.sh` (zod3/zod4 runs + bundles), `variants.sh` (`zod/v3` compat + `/processing` subpath), `litcheck.mjs` (lit bytes in the output, from the esbuild metafile). `out/` and `shims/` are generated.
