@@ -15,6 +15,12 @@
 | 6b. t3code slice 3: agent-side pointer + tools via provider developer instructions, gated by `conformance/prompt/` | ✅ plan Argon-reviewed (`docs/plans/t3code-slice3.md`); 3.1–3.3 landed (fork `2026a7d6`, `e55a7e76`, `8027ff15`); `prompt/` 25/25 + 1 skip; evidence `docs/evidence/t3code-slice3.md`; closed by Argon close review (`docs/reviews/argon-t3code-slice3-close.md`, 0 Critical/Major; streaming-draft risk fixed, fork `c117a660`) | `prompt/` green on t3code |
 
 ## Log
+- 2026-12-02 (2): Landed the deps-only bump on `zeroasterisk/buzz-app@a2ui` `212b95f` (verified via gh api): `@a2ui/agent` 0.3.0, `@a2ui/react` + `web_core` 0.17.0. pnpm added `minimumReleaseAgeExclude` for the 4 new `@a2ui/*` releases; the `@a2ui/react>zod` 3.25.76 override still applies. Diff 3 files +30/−26.
+  - Measured in a detached worktree of `38b1b5c`: a2ui vitest 57/57, `tsc` 0, biome clean; browser `a2ui.spec` + `a2ui-live.spec` 7/7 (chromium, `--no-deps --workers 1`); wire 23/23. Throwaway jsdom host test (deleted): thread 13/13, trust 13/13, prompt 26/26, the same as 0.2.1. Mutant (source `<pre>` emptied) → trust 3 fail, as at baseline.
+  - Bundle: main 1370.3 KB gz unchanged; A2UI lazy chunks 217.7 → 219.6 KB gz (+1.9; `a2uiThread` 188.6 → 190.5, `A2uiBlock` 22.7 unchanged, small chunks 5.3 + 1.1; the fork commit message says +0.9, which is wrong: +1.9 is correct). Vite `fs`/`path` externalization warnings unchanged (3).
+  - Harness pitfall: vitest can't import fixtures from outside the repo root; copy `conformance/` into the worktree and read JSON via `process.cwd()`.
+  - The local `buzz-app/` tree needs `pnpm install` before its next dev run.
+  - Next unblocked: the same 0.3.0/0.17.0 bump on t3code `c117a660` (detached worktree, same gates incl. `prompt/` 25/25 + 1 skip). Paseo still waits on #2.
 - 2026-12-02: Upstream published `@a2ui/agent` 0.3.0 + `web_core` 0.17.0 (2026-12-01). Re-ran spike 2b unchanged against them (A2UI `main` `9319cedd`, 139 compile cases); results in `spikes/zod4-rn/README.md`.
   - zod 3: compile 132/139, processor 0 errors, `parseResponse` 76/80. zod 4 aliased: 44/80, 5 processor errors, RN entry orphaned. `zod/v3` compat: 76/80, 0 errors.
   - All 4 NEEDS_ALAN #2 asks still open (grep-checked: `_def.typeName` ×3, `markdown` re-export, no `update=true` in `EXPRESS_RULES`, single `.` export reaching `fs`). No TS macros.
