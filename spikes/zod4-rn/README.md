@@ -74,5 +74,22 @@ Released 2026-12-01. Same scripts, unchanged, scratch install pinned to the new 
 - No TS macros (no `macro` in `agent/src`, none in the CHANGELOG).
 - Bump risk for the forks (on 0.2.1/0.16.1): agent 0.3.0 checks nested calls in `callRendererFunction` args under the agent's caller boundary, and rejects inline catalogs with unresolved local `$ref`s. web_core 0.17.0 removes `MAX_FUNC_CALL_DEPTH` and gives `Modal` a native `<dialog>`. Neither fork uses `callRendererFunction` or inline catalogs; replay conformance before any bump.
 
+## Re-run on `@a2ui/agent@0.4.0` + `@a2ui/web_core@0.18.0` (2026-12-12)
+
+Released 2026-12-12 (`#4746`, with `@a2ui/react@0.17.1`). Same scripts, unchanged, scratch install pinned to the new versions. Conformance from A2UI `main` @ `fa271470` (139 compile cases).
+
+| zod resolved as | compile | MessageProcessor (72 cases) | `parseResponse` (80 non-error cases) | RN entry |
+|---|---|---|---|---|
+| zod 3.25.76 (declared) | 132/139 | 0 errors | 76/80 | ✅ 1 surface |
+| **zod 4.6.7 aliased** | 132/139 | **5 errors** | **44/80** | ❌ orphaned `root_children_0` |
+| zod 4.6.7 via `zod/v3` compat | 132/139 | 0 errors | 76/80 | ✅ 1 surface |
+
+- Ask 1 (zod 4) open: `reference-map.ts`, `ref-fields.ts`, `generic-binder.ts` still read `_def.typeName` (4 sites); 0 `zod/v3` imports; `zod ^3.25.76` still a dependency. The `zod/v3` compat still restores 76/80 with 0 errors.
+- Ask 2 (lit-free basic catalog) open: `catalogs/basic/v1/index.ts:113-117` still re-exports the Lit `markdown` directive (`@a2ui/web_core/universal/host` in `#4502` isolates Lit from `@a2ui/react`, not from `catalogs/basic/v1`). RN bundle zod 3: 721 KB raw / 194 KB gz, 34 lit modules in the metafile (`62,921` B in graph, `0` B in output), 0 `customElements` refs.
+- **Ask 3 (`update=true` in prompt) CLOSED upstream** in `#4692` (`27892c46`): `ExpressPromptGenerator.generateBaseRules()` (5,652 B) and `generate()` (20,555 B) now explicitly teach `surface(surfaceId, update=true)` in rule 15. `same-surface.mjs` still passes (`updateComponents` onto the same `SurfaceModel`).
+- Ask 4 (browser/RN-safe agent entry) open: `exports` now has `.` and `./experimental`, and `.` (`index.ts`) still re-exports `FileSystemCatalogProvider` (`catalog-providers.ts` imports `fs`) and `skill/` (`skill.ts` imports `fs`).
+- No TS macros (0 `macro` matches in `typescript/agents/a2ui_agent/src`).
+- Bump risk for the forks (on 0.3.0/0.17.0): `web_core` 0.18.0 adds UAX #31 expression validation (`#4448`), strict boolean `ValidationResult.valid` in `GenericBinder` (`#4395`), and Lit-side `ChoicePicker` width (`#4617`); `@a2ui/react` 0.17.1 isolates Lit from React entry points via `@a2ui/web_core/universal/host` (`#4502`); `@a2ui/agent` 0.4.0 rejects v1.0 `@index` calls outside list templates (`#4358`) and adds `RendererState.commit`, `assumeUnknownSurfaces` (`#4331`), and rule 15 `update=true` (`#4692`). Replay conformance before any bump.
+
 ## Files
 `harness.mjs` (conformance runner), `rn-entry.mjs` (RN-shaped entry), `run.sh` (zod3/zod4 runs + bundles), `variants.sh` (`zod/v3` compat + `/processing` subpath), `litcheck.mjs` (lit bytes in the output, from the esbuild metafile). `out/` and `shims/` are generated.
