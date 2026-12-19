@@ -7,6 +7,6 @@
    - (a) zod 4 support: open PR `#4884` (zod/v4 internals accepting zod 3 + 4 catalogs, conflicting; maintainer asked for rebase today) or `zod/v3` stopgap (`#4192`, restores 76/80 with 0 errors);
    - (b) lit-free `catalogs/basic/v1` API subpath: open PR `#4239` (MERGEABLE, `REVIEW_REQUIRED`);
    - (c) browser/RN-safe `@a2ui/agent` entry without `fs`/`path`: open PR `#4481` (CONFLICTING, `REVIEW_REQUIRED`; with `fs` isolated, Paseo's `hermesc` compiles cleanly, `spikes/paseo-hermes/`).
-   **Re-checked 2026-12-18 on A2UI `main` `43813799a` / npm `@a2ui/agent` 0.4.0 / `web_core` 0.18.0: all 3 remain open on `main` (TS macros also open in `#4541`/`#4542`).** OK to comment on `#4897` immediately (flagging `#4847`), and nudge `#4884`/`#4239`/`#4481`? Until then Paseo stays blocked on the renderer/catalog.
+   **Re-checked 2026-12-19 on A2UI `main` `1ff5fdafe` / npm `@a2ui/agent` 0.4.0 / `web_core` 0.18.0: all 3 remain open on `main` (`#4897` still open, 0 comments; TS macros also open in `#4541`/`#4542`).** OK to comment on `#4897` immediately (flagging `#4847`), and nudge `#4884`/`#4239`/`#4481`? Until then Paseo stays blocked on the renderer/catalog.
 
 3. **CopilotKit alignment contact (Phase 5c gate).** Draft: `docs/plans/copilotkit-alignment.md` §5, with 4 asks: Express in a package (today it's examples only, compiled by Python), the `web_core` 0.16 bump, shared conformance data, and co-signing the #2 upstream asks. Do you want to raise this with CopilotKit, change the asks, or park 5c? The cron won't contact them.
